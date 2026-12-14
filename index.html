@@ -3,10 +3,7 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
 <header>In due <span id="status"></span></header><details style="padding:8px 0"><summary>Due telefoni · <span id="syncState">Solo locale</span></summary><p id="hint">Dal primo telefono condividi il link una volta. Aprilo nel browser abituale del secondo e conferma. Tieni il link privato perché consente di scambiare entrambi i diari e la spesa. Per aggiornare i dati tenete il sito aperto su entrambi finché appare “Sincronizzato”.</p><button id="share">Condividi collegamento</button> <button hidden id="unlink">Scollega</button><p>Scambio diretto tramite WebRTC con segnalazione PeerJS. Se modificate lo stesso esercizio nella stessa data e profilo, o la stessa voce della spesa, prevale l’ultima modifica. Nessuna copia nel cloud.</p></details><nav></nav>
 <section id="menu"><strong>01 &nbsp; / &nbsp; SETTIMANA TIPO</strong><h1>Una cucina per due</h1>
 <style>.meal{margin:18px 0 24px}.meal caption{text-align:left;font-size:19px;font-weight:bold;color:#995020}.meal td,.meal th{padding:7px 4px;font-size:15px}.meal td:not(:first-child),.meal th:not(:first-child){text-align:right;width:20%}.meal tr:nth-child(even){background:#f5f7f1}#week{display:flex;gap:3px}#week button{flex:1;padding:9px 0;font-size:14px}.meal td:first-child{width:53%}</style>
-<div id="week"></div><div id="plates"></div>
-<details id="full-week">
-  <summary>Menù completo della settimana</summary>
-  <button type="button" id="print-menu">Stampa o salva in PDF</button>
+<div id="full-week">
   <div id="portion-guide">
   <h2>Porzioni per comporre un pasto</h2>
   <p>Scegliete una riga per pranzo o cena. Le quantità dei cereali indicano il peso dell’alimento a secco. Pollo, pesce fresco e patate si pesano a crudo. Legumi e pesce in scatola si pesano sgocciolati.</p>
@@ -25,11 +22,12 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
   </table>
   <p>Nei giorni con avocado a colazione, usate 10 g di olio a pasto per lui e 7,5 g per lei. Nel piano i piselli fanno da contorno a pollo o pesce. Se a pranzo scegliete pasta e legumi, a cena potete scegliere una combinazione con pollo o pesce per avvicinarvi alle proteine del piano.</p>
 </div>
+  <button type="button" id="print-menu">Stampa o salva in PDF</button>
   <div id="weekly-tables"></div>
-</details>
+</div>
 <style>
 #full-week{margin:24px 0}
-#full-week summary{font-weight:bold;font-size:1.15rem;margin-bottom:12px}
+#print-menu{margin:8px 0 16px}nav button.guide-tab{flex-grow:2;min-width:11em}@media(max-width:600px){nav button.guide-tab{flex-basis:100%}}
 .week-day{margin:20px 0;padding-top:12px;border-top:1px solid #ccd8ce}
 .week-day h2{margin-bottom:8px}
 @media print{
@@ -38,7 +36,7 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
   html.print-menu body>details,html.print-menu body>section:not(#menu),
   html.print-menu #menu>strong,html.print-menu #week,html.print-menu #plates,
   html.print-menu #menu>details:not(#full-week),
-  html.print-menu #full-week>summary,html.print-menu #print-menu{display:none!important}
+  html.print-menu #print-menu{display:none!important}
   html.print-menu #menu{break-before:auto;margin:0;padding:0}
   html.print-menu #full-week{margin:0}
   html.print-menu #portion-guide{break-after:page}
@@ -69,7 +67,7 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
 <a href="https://pubmed.ncbi.nlm.nih.gov/41843416/">ACSM 2026</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40909191/">Pesi e dimagrimento</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Proteine</a></section>
 <section id="journal"><strong>DIARIO PERSONALE</strong><h2>Registra la seduta</h2><div class="bar"><select id="who" aria-label="Profilo"><option>Lui</option><option>Lei</option></select><select id="day" aria-label="Seduta"><option>A · Lun</option><option>B · Mer</option><option>C · Ven</option></select><input id="date" type="date" aria-label="Data"></div>
 <p>Usa i kg per singolo manubrio o il totale del bilanciere. RIR indica quante ripetizioni avresti potuto fare ancora. Seleziona una data passata per correggere i dati.</p><div id="entries"></div>
-<p>Salvataggio nel browser con scambio facoltativo tra i due telefoni. I due profili sullo stesso dispositivo sono visibili a chi lo usa. Se cancelli i dati del sito perdi lo storico.</p><button id="backup">Esporta storico CSV</button></section><script>const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)],key='indue.v1'
+<p>Salvataggio nel browser con scambio facoltativo tra i due telefoni. I due profili sullo stesso dispositivo sono visibili a chi lo usa. Se cancelli i dati del sito perdi lo storico.</p><button id="backup">Esporta storico CSV</button></section><section id="combinations" aria-label="Combinazioni orientative"></section><script>const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)],key='indue.v1'
 const meals=[["Lunedì",[["Pasta","120","85"],["Lenticchie","240","120"],["Parmigiano","20","10"]],[["Patate","450","320"],["Pollo","230","120"]]],["Martedì",[["Riso","100","85"],["Pollo","180","100"],["Piselli","240","120"]],[["Pane","105","90"],["Fagioli","240","120"],["Uova","2","1"]]],["Mercoledì",[["Pasta","130","90"],["Sgombro al naturale","150","85"]],[["Patate","295","300"],["Ceci","240","120"],["Tofu","175","120"]]],["Giovedì",[["Riso","110","85"],["Lenticchie","240","120"],["Uova","2","1"]],[["Pane","110","90"],["Merluzzo","245","150"],["Piselli","240","120"]]],["Venerdì",[["Pasta","100","85"],["Ceci","240","120"],["Parmigiano","20","10"]],[["Riso","115","80"],["Pollo","230","120"]]],["Sabato",[["Pane","130","100"],["Tofu","170","120"],["Fagioli","240","120"]],[["Pasta","125","85"],["Sardine","150","85"]]],["Domenica",[["Riso","95","80"],["Pollo","178","100"],["Piselli","240","120"]],[["Patate","315","300"],["Uova","2","2"],["Lenticchie","240","120"]]]]
 function dayTables(i, includeDay){
 let [name,lunch,dinner]=meals[i],salt=i===2||i===4
@@ -77,16 +75,11 @@ function table(title,rows){return '<table class="meal"><caption>'+title+'</capti
 let extra=[['Verdure',250,225],['Olio EVO',salt?10:15,salt?'7,5':'12,5']]
 return table((includeDay?name+' · ':'')+'Colazione '+(salt?'salata':'dolce'),[...(salt?[['Uova (pz)',1,1],['Pane tostato',90,50],['Avocado',55,55],['Yogurt greco 0% senza lattosio con erbe',250,125]]:[['Avena',80,55],['Yogurt greco 0% senza lattosio',300,125]]),['Frutta',150,150],['Bevanda di soia con calcio (ml) · anche la sera',350,250]])+table('Pranzo',[...lunch,...extra])+table('Spuntini da portare',[['Frutta fresca',180,150],['Mix di frutta secca e semi',30,20]])+table('Cena',[...dinner,...extra])
 }
-function showDay(i){
-$('#plates').innerHTML=dayTables(i,true)
-all('#week button').forEach((b,j)=>b.classList.toggle('on',i===j))}
-meals.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n.slice(0,3);b.onclick=()=>showDay(i);$('#week').append(b)})
-showDay((new Date().getDay()+6)%7)
+$('#combinations').innerHTML=$('#portion-guide').innerHTML
 $('#weekly-tables').innerHTML=meals.map(([name],i)=>
   '<div class="week-day"><h2>'+name+'</h2>'+dayTables(i,false)+'</div>'
 ).join('')
 $('#print-menu').onclick=()=>{
-  $('#full-week').open=true
   document.documentElement.classList.add('print-menu')
   window.print()
 }
@@ -96,10 +89,10 @@ let data={shop:{},logs:{}}
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));$('#status').textContent='Salvato sul dispositivo'}catch{$('#status').textContent='Salvataggio non disponibile'}}
 const pages=all('section')
-;['Menù','Spesa','Scheda','Valori','Diario'].forEach((name,i)=>{
-let b=document.createElement('button');b.textContent=name;$('nav').append(b)
-b.onclick=()=>{pages.forEach((p,j)=>p.classList.toggle('active',i===j));all('nav button').forEach((e,j)=>e.classList.toggle('on',i===j));scrollTo(0,0)}})
-$('nav button').click()
+;[['Combinazioni orientative',5],['Menù',0],['Spesa',1],['Scheda',2],['Valori',3],['Diario',4]].forEach(([name,i])=>{
+let b=document.createElement('button');b.textContent=name;if(i===5)b.classList.add('guide-tab');$('nav').append(b)
+b.onclick=()=>{pages.forEach((p,j)=>p.classList.toggle('active',i===j));all('nav button').forEach(e=>e.classList.toggle('on',e===b));scrollTo(0,0)}})
+all('nav button')[1].click()
 let prices=all('[data-w]')
 function total(){let s=0;prices.forEach(e=>{let v=Math.max(0,+e.value)*e.dataset.w;s+=v;e.parentNode.nextElementSibling.textContent=v.toFixed(2)});$('output').textContent=s.toFixed(2)+' € in due · '+(s/2).toFixed(2)+' € a testa · '+(s>100?'oltre budget':'entro budget')}
 prices.forEach((e,i)=>{let c=e.closest('tr').querySelector('input');if(data.shop[i])[e.value,c.checked]=data.shop[i];e.oninput=c.onchange=()=>{data.shop[i]=[e.value,c.checked];changed('shop:'+i);total()}});total()
