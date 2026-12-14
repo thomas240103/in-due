@@ -89,7 +89,38 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
 <table class="meal"><caption>Mix settimanale · 350 g in due</caption><tr><th>Ingrediente</th><th>Quota</th><th>Grammi</th></tr><tr><td>Arachidi</td><td>40%</td><td>140</td></tr><tr><td>Mandorle</td><td>20%</td><td>70</td></tr><tr><td>Noci</td><td>15%</td><td>52,5</td></tr><tr><td>Semi di zucca</td><td>15%</td><td>52,5</td></tr><tr><td>Semi di girasole</td><td>10%</td><td>35</td></tr></table>
 <p>Mescolate tutto e preparate 7 porzioni da 30 g e 7 da 20 g. In Spesa inserite il prezzo medio al kg del mix. Le stime nutrizionali usano le arachidi.</p>
 <details><summary>Pesi e sostituzioni</summary><p>Le porzioni sono in grammi salvo diversa indicazione. Bevanda di soia in ml, uova in pezzi. Pasta e riso secchi, carne, patate e merluzzo crudi, legumi in scatola pesati dopo averli scolati (240 g sgocciolati per scatola), conserve sgocciolate. Pesate la parte edibile.</p><p><b>Mercoledì e venerdì a colazione</b> dividete un avocado sul pane con l’uovo (circa 55 g di polpa ciascuno). In quei due giorni usate in totale 20/15 g di olio anziché 30/25. Se saltate l’avocado mantenete l’olio originale. Le calorie stimate restano quasi uguali. Grattugiate lo zenzero sul pollo o sul tofu e congelate il resto a pezzetti.</p><p>Alternate mele, arance e banane. Per le verdure scegliete cavoli, carote, spinaci surgelati e passata. Contate anche l’olio in padella.</p></details>
-<p>Per la pasta di lunedì cuocete insieme le due porzioni indicate e dividete il cotto rispettando il rapporto tra i pesi a secco. Porzionate a parte le proteine secondo i pesi indicati. Usate limone, aglio, paprika o rosmarino per variare i sapori.</p></section><script>const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)],key='indue.v1'
+<p>Per la pasta di lunedì cuocete insieme le due porzioni indicate e dividete il cotto rispettando il rapporto tra i pesi a secco. Porzionate a parte le proteine secondo i pesi indicati. Usate limone, aglio, paprika o rosmarino per variare i sapori.</p></section>
+<section id="aerobica" aria-labelledby="aerobica-title">
+  <h2 id="aerobica-title">Aerobica · 4 settimane di corsa</h2>
+  <p>Tre sedute di palestra e due corse a settimana. Nelle corse facili mantieni un ritmo a cui riesci a parlare per frasi intere.</p>
+  <table class="aerobic-plan">
+    <caption>Calendario di allenamento</caption>
+    <thead><tr><th scope="col">Giorno</th><th scope="col">Sett. 1</th><th scope="col">Sett. 2</th><th scope="col">Sett. 3</th><th scope="col">Sett. 4</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lun</th><td colspan="4">Palestra A · squat e panca</td></tr>
+      <tr><th scope="row">Mar</th><td>Facile<br>20 min</td><td>Facile<br>20 min</td><td>Ripetute<br>27 min</td><td>Ripetute<br>27 min</td></tr>
+      <tr><th scope="row">Mer</th><td colspan="4">Palestra B · stacco rumeno e lento avanti</td></tr>
+      <tr><th scope="row">Gio</th><td colspan="4">Riposo</td></tr>
+      <tr><th scope="row">Ven</th><td colspan="4">Palestra C · panca e squat leggero</td></tr>
+      <tr><th scope="row">Sab</th><td>Facile<br>20 min</td><td>Facile<br>25 min</td><td>Facile<br>25 min</td><td>Facile<br>25 min</td></tr>
+      <tr><th scope="row">Dom</th><td colspan="4">Riposo</td></tr>
+    </tbody>
+  </table>
+  <h3>Ripetute del martedì</h3>
+  <ol>
+    <li>Corri 10 minuti a ritmo facile.</li>
+    <li>Fai 4 giri da <strong>1 minuto brillante + 2 minuti facili</strong>. Nel minuto brillante resta intorno a 7/10 di sforzo. Nei 2 minuti puoi fare jogging lento o camminare.</li>
+    <li>Chiudi con 5 minuti facili. Totale 27 minuti.</li>
+  </ol>
+  <p>Scegli un percorso pianeggiante. Se a fine settimana 2 recuperi ancora male o dopo le ripetute lo stacco del mercoledì peggiora, fai 20 minuti di corsa facile il martedì successivo.</p>
+</section>
+<style>
+.aerobic-plan{margin:18px 0 24px}
+.aerobic-plan caption{text-align:left;font-weight:bold;margin-bottom:8px}
+.aerobic-plan th,.aerobic-plan td{padding:9px 5px}
+.aerobic-plan tbody tr:nth-child(even){background:#f5f7f1}
+</style>
+<script>const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)],key='indue.v1'
 const meals=[["Lunedì",[["Pasta","120","85"],["Lenticchie","240","120"],["Parmigiano","20","10"]],[["Patate","450","320"],["Pollo","230","120"]]],["Martedì",[["Riso","100","85"],["Pollo","180","100"],["Piselli","240","120"]],[["Pane","105","90"],["Fagioli","240","120"],["Uova","2","1"]]],["Mercoledì",[["Pasta","130","90"],["Sgombro al naturale","150","85"]],[["Patate","295","300"],["Ceci","240","120"],["Tofu","175","120"]]],["Giovedì",[["Riso","110","85"],["Lenticchie","240","120"],["Uova","2","1"]],[["Pane","110","90"],["Merluzzo","245","150"],["Piselli","240","120"]]],["Venerdì",[["Pasta","100","85"],["Ceci","240","120"],["Parmigiano","20","10"]],[["Riso","115","80"],["Pollo","230","120"]]],["Sabato",[["Pane","130","100"],["Tofu","170","120"],["Fagioli","240","120"]],[["Pasta","125","85"],["Sardine","150","85"]]],["Domenica",[["Riso","95","80"],["Pollo","178","100"],["Piselli","240","120"]],[["Patate","315","300"],["Uova","2","2"],["Lenticchie","240","120"]]]]
 function dayTables(i, includeDay){
 let [name,lunch,dinner]=meals[i],salt=i===2||i===4
@@ -110,7 +141,7 @@ let data={shop:{},logs:{}}
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));$('#status').textContent='Salvato sul dispositivo'}catch{$('#status').textContent='Salvataggio non disponibile'}}
 const pages=all('section')
-;[['Combinazioni orientative',5],['Menù',0],['Spesa',1],['Scheda',2],['Valori',3],['Diario',4]].forEach(([name,i])=>{
+;[['Combinazioni orientative',5],['Menù',0],['Spesa',1],['Scheda',2],['Aerobica',6],['Valori',3],['Diario',4]].forEach(([name,i])=>{
 let b=document.createElement('button');b.textContent=name;if(i===5)b.classList.add('guide-tab');$('nav').append(b)
 b.onclick=()=>{pages.forEach((p,j)=>p.classList.toggle('active',i===j));all('nav button').forEach(e=>e.classList.toggle('on',e===b));scrollTo(0,0)}})
 all('nav button')[1].click()
