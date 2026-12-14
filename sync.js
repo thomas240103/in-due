@@ -37,7 +37,7 @@ async function receive(m,c){
  if(obj.ack){if(obj.ack===seq){acked=seq;say('Sincronizzato · '+new Date().toLocaleTimeString('it-IT'))}return}
  let modified=false
  for(const [key,stamp] of Object.entries(obj.stamps)){
- if(!/^(shop:\d{1,2}|logs:[01]\|[0-5]\|[0-6]\|\d{4}-\d\d-\d\d)$/.test(key)||typeof stamp!=='string'||stamp<=(data.stamps[key]||''))continue
+ if(!/^(shop:\d{1,2}|logs:[01]\|[0-7]\|[0-6]\|\d{4}-\d\d-\d\d)$/.test(key)||typeof stamp!=='string'||stamp<=(data.stamps[key]||''))continue
  const [group,id]=key.split(':'),v=obj[group][id]
  if(group==='logs'&&v!==undefined&&(!Array.isArray(v)||!v.every(r=>Array.isArray(r)&&r.length===3&&r.every(x=>typeof x==='string'&&x.length<24))))continue
  if(group==='shop'&&(!Array.isArray(v)||typeof v[1]!=='boolean'||!Number.isFinite(+v[0])))continue
