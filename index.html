@@ -7,6 +7,24 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
 <details id="full-week">
   <summary>Menù completo della settimana</summary>
   <button type="button" id="print-menu">Stampa o salva in PDF</button>
+  <div id="portion-guide">
+  <h2>Porzioni per comporre un pasto</h2>
+  <p>Scegliete una riga per pranzo o cena. Le quantità dei cereali indicano il peso dell’alimento a secco. Pollo, pesce fresco e patate si pesano a crudo. Legumi e pesce in scatola si pesano sgocciolati.</p>
+  <table class="meal">
+    <caption>Combinazioni orientative</caption>
+    <thead><tr><th scope="col">Piatto</th><th scope="col">Lui</th><th scope="col">Lei</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pasta o riso + pollo</th><td>85–115 g + 175–230 g</td><td>80–90 g + 100–120 g</td></tr>
+      <tr><th scope="row">Patate + pollo</th><td>400–450 g + 200–230 g</td><td>300–320 g + 100–120 g</td></tr>
+      <tr><th scope="row">Pane + merluzzo</th><td>100–130 g + 240–270 g</td><td>80–90 g + 140–150 g</td></tr>
+      <tr><th scope="row">Pasta + sgombro o sardine</th><td>120–130 g + 150 g</td><td>85–90 g + 85 g</td></tr>
+      <tr><th scope="row">Pasta o riso + lenticchie o ceci</th><td>100–125 g + 240 g</td><td>80–90 g + 120 g</td></tr>
+      <tr><th scope="row">Pane + fagioli + uova</th><td>105–120 g + 240 g + 2 uova</td><td>90–100 g + 120 g + 1 uovo</td></tr>
+      <tr><th scope="row">Verdure e olio, per pasto</th><td>250 g + 15 g</td><td>225 g + 12,5 g</td></tr>
+    </tbody>
+  </table>
+  <p>Nei giorni con avocado a colazione, usate 10 g di olio a pasto per lui e 7,5 g per lei. Nel piano i piselli fanno da contorno a pollo o pesce. Se a pranzo scegliete pasta e legumi, a cena potete scegliere una combinazione con pollo o pesce per avvicinarvi alle proteine del piano.</p>
+</div>
   <div id="weekly-tables"></div>
 </details>
 <style>
@@ -23,6 +41,7 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
   html.print-menu #full-week>summary,html.print-menu #print-menu{display:none!important}
   html.print-menu #menu{break-before:auto;margin:0;padding:0}
   html.print-menu #full-week{margin:0}
+  html.print-menu #portion-guide{break-after:page}
   html.print-menu .week-day{break-after:page;margin:0;padding-top:4mm;border:0}
   html.print-menu .week-day:last-child{break-after:auto}
   html.print-menu .meal{break-inside:avoid;margin:3mm 0}
