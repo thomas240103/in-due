@@ -1,9 +1,35 @@
 <!doctype html><html lang="it"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>In due • Menù e palestra</title><style>body{background:#f5f3ea;color:#193d33;font:16px/1.5 system-ui;margin:auto;max-width:950px;padding:3%}section{background:white;padding:4%;border-radius:18px;margin:18px 0}h1,h2{line-height:1.15;margin:0 0 16px}h1{font-size:clamp(32px,5vw,56px)}small,strong,b{color:#995020}article{display:grid;grid-template-columns:1fr 2fr 2fr;gap:12px;padding:12px 0;border-top:1px solid #ccd8ce}input{width:72px;font:inherit}input[type=checkbox]{width:20px;height:18px}td,th{text-align:left;padding:4px;border-bottom:1px solid #ddd}table{width:100%;border-collapse:collapse}output{font-weight:bold}aside{position:sticky;top:0;background:#164939;color:white;padding:12px}a{color:inherit}@media(max-width:640px){article{display:block}article div{margin-bottom:6px}table{font-size:13px}input{width:53px}td{padding:3px 1px}}@media print{body{padding:0;font-size:10pt;background:white}section{break-before:page;padding:0}section:first-child{break-before:auto}aside{position:static;color:black}article,tr{break-inside:avoid}input{border:none}}</style><style>
 nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{justify-content:space-between;font:bold 24px Georgia;margin:12px 0 22px}nav{position:sticky;top:0;background:#f5f3ea;padding:8px 0;z-index:2}button,select,input{font:inherit;border:1px solid #c6d3ce;border-radius:9px;padding:8px;color:inherit;background:white;box-sizing:border-box}button{cursor:pointer}nav button{flex:1;padding:10px 3px;font-size:14px}button.on,button:hover{background:#193d33;color:white}aside{top:58px}input[type=date]{width:152px}.log{border-top:1px solid #ccd8ce;padding:16px 0}.log label{display:grid;grid-template-columns:1fr repeat(3,22%);gap:6px;margin:6px 0;align-items:center}.log input{width:100%;min-width:0}summary{cursor:pointer;color:#995020}#status{font-size:13px}h3{margin:0 0 8px}section{margin-top:8px}td{overflow-wrap:anywhere}table{font-variant-numeric:tabular-nums} @media screen{section:not(.active){display:none}}@media print{header,nav,#journal{display:none}}@media(max-width:500px){body{font-size:15px}section{padding:4%}td,th{font-size:12px;padding:4px 1px}td input{padding:5px 1px}input[type=checkbox]{margin:0}h2{font-size:22px}}</style>
 <header>In due <span id="status"></span></header><details style="padding:8px 0"><summary>Due telefoni · <span id="syncState">Solo locale</span></summary><p id="hint">Dal primo telefono condividi il link una volta. Aprilo nel browser abituale del secondo e conferma. Tieni il link privato perché consente di scambiare entrambi i diari e la spesa. Per aggiornare i dati tenete il sito aperto su entrambi finché appare “Sincronizzato”.</p><button id="share">Condividi collegamento</button> <button hidden id="unlink">Scollega</button><p>Scambio diretto tramite WebRTC con segnalazione PeerJS. Se modificate lo stesso esercizio nella stessa data e profilo, o la stessa voce della spesa, prevale l’ultima modifica. Nessuna copia nel cloud.</p></details><nav></nav>
-<section><strong>01 &nbsp; / &nbsp; SETTIMANA TIPO</strong><h1>Una cucina per due</h1>
+<section id="menu"><strong>01 &nbsp; / &nbsp; SETTIMANA TIPO</strong><h1>Una cucina per due</h1>
 <style>.meal{margin:18px 0 24px}.meal caption{text-align:left;font-size:19px;font-weight:bold;color:#995020}.meal td,.meal th{padding:7px 4px;font-size:15px}.meal td:not(:first-child),.meal th:not(:first-child){text-align:right;width:20%}.meal tr:nth-child(even){background:#f5f7f1}#week{display:flex;gap:3px}#week button{flex:1;padding:9px 0;font-size:14px}.meal td:first-child{width:53%}</style>
 <div id="week"></div><div id="plates"></div>
+<details id="full-week">
+  <summary>Menù completo della settimana</summary>
+  <button type="button" id="print-menu">Stampa o salva in PDF</button>
+  <div id="weekly-tables"></div>
+</details>
+<style>
+#full-week{margin:24px 0}
+#full-week summary{font-weight:bold;font-size:1.15rem;margin-bottom:12px}
+.week-day{margin:20px 0;padding-top:12px;border-top:1px solid #ccd8ce}
+.week-day h2{margin-bottom:8px}
+@media print{
+  @page{size:A4;margin:13mm}
+  html.print-menu body{max-width:none;color:#000}
+  html.print-menu body>details,html.print-menu body>section:not(#menu),
+  html.print-menu #menu>strong,html.print-menu #week,html.print-menu #plates,
+  html.print-menu #menu>details:not(#full-week),
+  html.print-menu #full-week>summary,html.print-menu #print-menu{display:none!important}
+  html.print-menu #menu{break-before:auto;margin:0;padding:0}
+  html.print-menu #full-week{margin:0}
+  html.print-menu .week-day{break-after:page;margin:0;padding-top:4mm;border:0}
+  html.print-menu .week-day:last-child{break-after:auto}
+  html.print-menu .meal{break-inside:avoid;margin:3mm 0}
+  html.print-menu .meal td,html.print-menu .meal th{font-size:10pt;padding:1.3mm}
+  html.print-menu .meal caption{font-size:12pt;color:#000}
+}
+</style>
 <table class="meal"><caption>Mix settimanale · 350 g in due</caption><tr><th>Ingrediente</th><th>Quota</th><th>Grammi</th></tr><tr><td>Arachidi</td><td>40%</td><td>140</td></tr><tr><td>Mandorle</td><td>20%</td><td>70</td></tr><tr><td>Noci</td><td>15%</td><td>52,5</td></tr><tr><td>Semi di zucca</td><td>15%</td><td>52,5</td></tr><tr><td>Semi di girasole</td><td>10%</td><td>35</td></tr></table>
 <p>Mescolate tutto e preparate 7 porzioni da 30 g e 7 da 20 g. In Spesa inserite il prezzo medio al kg del mix. Le stime nutrizionali usano le arachidi.</p>
 <details><summary>Pesi e sostituzioni</summary><p>Le porzioni sono in grammi salvo diversa indicazione. Bevanda di soia in ml, uova in pezzi. Pasta e riso secchi, carne, patate e merluzzo crudi, legumi in scatola pesati dopo averli scolati (240 g sgocciolati per scatola), conserve sgocciolate. Pesate la parte edibile.</p><p><b>Mercoledì e venerdì a colazione</b> dividete un avocado sul pane con l’uovo (circa 55 g di polpa ciascuno). In quei due giorni usate in totale 20/15 g di olio anziché 30/25. Se saltate l’avocado mantenete l’olio originale. Le calorie stimate restano quasi uguali. Grattugiate lo zenzero sul pollo o sul tofu e congelate il resto a pezzetti.</p><p>Alternate mele, arance e banane. Per le verdure scegliete cavoli, carote, spinaci surgelati e passata. Contate anche l’olio in padella.</p></details>
@@ -26,14 +52,27 @@ nav,header,.bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{ju
 <p>Usa i kg per singolo manubrio o il totale del bilanciere. RIR indica quante ripetizioni avresti potuto fare ancora. Seleziona una data passata per correggere i dati.</p><div id="entries"></div>
 <p>Salvataggio nel browser con scambio facoltativo tra i due telefoni. I due profili sullo stesso dispositivo sono visibili a chi lo usa. Se cancelli i dati del sito perdi lo storico.</p><button id="backup">Esporta storico CSV</button></section><script>const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)],key='indue.v1'
 const meals=[["Lunedì",[["Pasta","120","85"],["Lenticchie","240","120"],["Parmigiano","20","10"]],[["Patate","450","320"],["Pollo","230","120"]]],["Martedì",[["Riso","100","85"],["Pollo","180","100"],["Piselli","240","120"]],[["Pane","105","90"],["Fagioli","240","120"],["Uova","2","1"]]],["Mercoledì",[["Pasta","130","90"],["Sgombro al naturale","150","85"]],[["Patate","295","300"],["Ceci","240","120"],["Tofu","175","120"]]],["Giovedì",[["Riso","110","85"],["Lenticchie","240","120"],["Uova","2","1"]],[["Pane","110","90"],["Merluzzo","245","150"],["Piselli","240","120"]]],["Venerdì",[["Pasta","100","85"],["Ceci","240","120"],["Parmigiano","20","10"]],[["Riso","115","80"],["Pollo","230","120"]]],["Sabato",[["Pane","130","100"],["Tofu","170","120"],["Fagioli","240","120"]],[["Pasta","125","85"],["Sardine","150","85"]]],["Domenica",[["Riso","95","80"],["Pollo","178","100"],["Piselli","240","120"]],[["Patate","315","300"],["Uova","2","2"],["Lenticchie","240","120"]]]]
-function showDay(i){
+function dayTables(i, includeDay){
 let [name,lunch,dinner]=meals[i],salt=i===2||i===4
 function table(title,rows){return '<table class="meal"><caption>'+title+'</caption><tr><th>Alimento</th><th>Lui</th><th>Lei</th></tr>'+rows.map(([f,a,b])=>'<tr><td>'+f+'</td><td>'+a+'</td><td>'+b+'</td></tr>').join('')+'</table>'}
 let extra=[['Verdure',250,225],['Olio EVO',salt?10:15,salt?'7,5':'12,5']]
-$('#plates').innerHTML=table(name+' · Colazione '+(salt?'salata':'dolce'),[...(salt?[['Uova (pz)',1,1],['Pane tostato',90,50],['Avocado',55,55],['Yogurt greco 0% senza lattosio con erbe',250,125]]:[['Avena',80,55],['Yogurt greco 0% senza lattosio',300,125]]),['Frutta',150,150],['Bevanda di soia con calcio (ml) · anche la sera',350,250]])+table('Pranzo',[...lunch,...extra])+table('Spuntini da portare',[['Frutta fresca',180,150],['Mix di frutta secca e semi',30,20]])+table('Cena',[...dinner,...extra])
+return table((includeDay?name+' · ':'')+'Colazione '+(salt?'salata':'dolce'),[...(salt?[['Uova (pz)',1,1],['Pane tostato',90,50],['Avocado',55,55],['Yogurt greco 0% senza lattosio con erbe',250,125]]:[['Avena',80,55],['Yogurt greco 0% senza lattosio',300,125]]),['Frutta',150,150],['Bevanda di soia con calcio (ml) · anche la sera',350,250]])+table('Pranzo',[...lunch,...extra])+table('Spuntini da portare',[['Frutta fresca',180,150],['Mix di frutta secca e semi',30,20]])+table('Cena',[...dinner,...extra])
+}
+function showDay(i){
+$('#plates').innerHTML=dayTables(i,true)
 all('#week button').forEach((b,j)=>b.classList.toggle('on',i===j))}
 meals.forEach(([n],i)=>{let b=document.createElement('button');b.textContent=n.slice(0,3);b.onclick=()=>showDay(i);$('#week').append(b)})
 showDay((new Date().getDay()+6)%7)
+$('#weekly-tables').innerHTML=meals.map(([name],i)=>
+  '<div class="week-day"><h2>'+name+'</h2>'+dayTables(i,false)+'</div>'
+).join('')
+$('#print-menu').onclick=()=>{
+  $('#full-week').open=true
+  document.documentElement.classList.add('print-menu')
+  window.print()
+}
+window.addEventListener('afterprint',()=>document.documentElement.classList.remove('print-menu'))
+
 let data={shop:{},logs:{}}
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));$('#status').textContent='Salvato sul dispositivo'}catch{$('#status').textContent='Salvataggio non disponibile'}}
